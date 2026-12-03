@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — ShopSphere</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="section section--compact">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span aria-hidden="true">&rsaquo;</span>
+        <a href="cart.html">Cart</a>
+        <span aria-hidden="true">&rsaquo;</span>
+        <span aria-current="page" style="color:var(--text); font-weight:600;">Checkout</span>
+      </nav>
+      <h1 class="section-title" style="margin-bottom:var(--space-5);">Secure Checkout</h1>
+
+      <div class="checkout-layout">
+        <form id="checkout-form" class="checkout-form-card" novalidate>
+          <h2 style="font-size:var(--text-lg); font-weight:700; margin-bottom:var(--space-4);">1. Contact &amp; Shipping Address</h2>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="co-name" class="form-label">Full Name *</label>
+              <input type="text" id="co-name" class="form-control" required>
+              <div id="co-name-error" class="form-error"></div>
+            </div>
+            <div class="form-group">
+              <label for="co-email" class="form-label">Email Address *</label>
+              <input type="email" id="co-email" class="form-control" required>
+              <div id="co-email-error" class="form-error"></div>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="co-mobile" class="form-label">Mobile Number (10-digit Indian) *</label>
+              <input type="tel" id="co-mobile" class="form-control" maxlength="10" placeholder="9876543210" required>
+              <div id="co-mobile-error" class="form-error"></div>
+            </div>
+            <div class="form-group">
+              <label for="co-pin" class="form-label">PIN Code (6 digits) *</label>
+              <input type="text" id="co-pin" class="form-control" maxlength="6" placeholder="560001" required>
+              <div id="co-pin-error" class="form-error"></div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="co-address" class="form-label">Street Address / Apartment / Landmark *</label>
+            <input type="text" id="co-address" class="form-control" placeholder="House no., Street, Area" required>
+            <div id="co-address-error" class="form-error"></div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="co-city" class="form-label">City *</label>
+              <input type="text" id="co-city" class="form-control" required>
+              <div id="co-city-error" class="form-error"></div>
+            </div>
+            <div class="form-group">
+              <label for="co-state" class="form-label">State *</label>
+              <select id="co-state" class="form-control" required></select>
+              <div id="co-state-error" class="form-error"></div>
+            </div>
+          </div>
+
+          <h2 style="font-size:var(--text-lg); font-weight:700; margin-top:var(--space-4); margin-bottom:var(--space-3);">2. Payment Method</h2>
+          <p style="font-size:var(--text-xs); color:var(--info); background:var(--info-bg); padding:8px 12px; border-radius:var(--radius-sm); margin-bottom:var(--space-3);">
+            Demo only: no real payment is processed and card details are never stored.
+          </p>
+
+          <div class="payment-methods-grid">
+            <label class="payment-option-card selected">
+              <input type="radio" name="paymentMethod" value="Cash on Delivery" checked>
+              <span>Cash on Delivery</span>
+            </label>
+            <label class="payment-option-card">
+              <input type="radio" name="paymentMethod" value="UPI">
+              <span>UPI (Demo)</span>
+            </label>
+            <label class="payment-option-card">
+              <input type="radio" name="paymentMethod" value="Card">
+              <span>Card (Demo)</span>
+            </label>
+          </div>
+
+          <!-- UPI Subpanel -->
+          <div id="payment-upi-panel" class="payment-subpanel" style="display:none;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="co-upi-id" class="form-label">UPI ID (name@bank) *</label>
+              <input type="text" id="co-upi-id" class="form-control" placeholder="rahul@okaxis">
+              <div id="co-upi-id-error" class="form-error"></div>
+            </div>
+          </div>
+
+          <!-- Card Subpanel -->
+          <div id="payment-card-panel" class="payment-subpanel" style="display:none;">
+            <div class="form-group">
+              <label for="co-card-number" class="form-label">Card Number (16 digits) *</label>
+              <input type="text" id="co-card-number" class="form-control" maxlength="19" placeholder="4111 2222 3333 4444">
+              <div id="co-card-number-error" class="form-error"></div>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="co-card-expiry" class="form-label">Expiry (MM/YY) *</label>
+                <input type="text" id="co-card-expiry" class="form-control" maxlength="5" placeholder="12/28">
+                <div id="co-card-expiry-error" class="form-error"></div>
+              </div>
+              <div class="form-group">
+                <label for="co-card-cvv" class="form-label">CVV (3 digits) *</label>
+                <input type="password" id="co-card-cvv" class="form-control" maxlength="3" placeholder="123">
+                <div id="co-card-cvv-error" class="form-error"></div>
+              </div>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="co-card-name" class="form-label">Name on Card *</label>
+              <input type="text" id="co-card-name" class="form-control" placeholder="RAHUL SHARMA">
+              <div id="co-card-name-error" class="form-error"></div>
+            </div>
+          </div>
+
+          <button type="submit" id="place-order-btn" class="btn btn-primary btn-lg btn-block" style="margin-top:var(--space-4);">
+            Place Order
+          </button>
+        </form>
+
+        <aside class="summary-card" id="checkout-summary-card"></aside>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/storage.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/utils.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/wishlist.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/orders.js" defer></script>
+  <script src="js/checkout.js" defer></script>
+  <script defer>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.ShopCheckout) window.ShopCheckout.initCheckoutPage();
+    });
+  </script>
+</body>
+</html>
