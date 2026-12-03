@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopSphere — Online Shopping Cart &amp; E-Commerce Storefront</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <!-- 1. Hero Banner -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-eyebrow">New Season &bull; Up to 40% Off</span>
+          <h1 class="hero-title">Smart Shopping, Delivered at Speed.</h1>
+          <p class="hero-subtext">
+            Explore 30+ curated essentials across Electronics, Fashion, Home &amp; Living, Beauty, Accessories, and Sports — built with instant cart sync and transparent Indian pricing.
+          </p>
+          <div class="hero-cta-group">
+            <a href="shop.html" class="btn btn-accent btn-lg">Shop Now &rarr;</a>
+            <a href="shop.html?sort=popularity" class="btn btn-outline btn-lg" style="color:#ffffff; border-color:rgba(255,255,255,0.4);">Explore Best Sellers</a>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <div class="hero-stat-value">30+</div>
+              <div class="hero-stat-label">Curated Products</div>
+            </div>
+            <div>
+              <div class="hero-stat-value">₹999+</div>
+              <div class="hero-stat-label">Free Express Delivery</div>
+            </div>
+            <div>
+              <div class="hero-stat-value">4.7★</div>
+              <div class="hero-stat-label">Average Store Rating</div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="assets/images/hero-showcase.svg" alt="Featured ShopSphere Studio ANC Headphones Showcase">
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Category Tiles -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Shop by Category</h2>
+            <p class="section-subtitle">Browse handpicked collections tailored for everyday life.</p>
+          </div>
+          <a href="shop.html" class="btn btn-outline btn-sm">View All Products &rarr;</a>
+        </div>
+        <div class="category-grid" id="home-categories"></div>
+      </div>
+    </section>
+
+    <!-- 3. Featured Products -->
+    <section class="section section--compact">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Featured Picks</h2>
+            <p class="section-subtitle">Editor-selected standout products with top customer ratings.</p>
+          </div>
+          <a href="shop.html" class="btn btn-outline btn-sm">Explore Catalog &rarr;</a>
+        </div>
+        <div class="product-grid" id="home-featured"></div>
+      </div>
+    </section>
+
+    <!-- 4. Trending Products -->
+    <section class="section section--compact">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Trending Now</h2>
+            <p class="section-subtitle">What ShopSphere shoppers are adding to cart this week.</p>
+          </div>
+          <a href="shop.html?sort=newest" class="btn btn-outline btn-sm">See What's New &rarr;</a>
+        </div>
+        <div class="trending-strip" id="home-trending"></div>
+      </div>
+    </section>
+
+    <!-- 5. Special Offers & Coupon Strip -->
+    <section class="section section--compact">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Special Offers &amp; Coupon Codes</h2>
+            <p class="section-subtitle">Copy a promo code and apply it in your cart for instant savings.</p>
+          </div>
+          <a href="cart.html" class="btn btn-secondary btn-sm">Go to Cart</a>
+        </div>
+        <div class="coupon-strip" id="home-coupons"></div>
+        <div class="product-grid" id="home-offers"></div>
+      </div>
+    </section>
+
+    <!-- 6. Best Sellers -->
+    <section class="section section--compact">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Best Sellers</h2>
+            <p class="section-subtitle">Our highest-ordered favorites across India.</p>
+          </div>
+          <a href="shop.html?sort=popularity" class="btn btn-outline btn-sm">View Top Ranked &rarr;</a>
+        </div>
+        <div class="product-grid" id="home-bestsellers"></div>
+      </div>
+    </section>
+
+    <!-- 7. Customer Benefits Row -->
+    <section class="section section--compact">
+      <div class="container">
+        <div class="benefits-grid">
+          <div class="benefit-card">
+            <div class="benefit-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            </div>
+            <div>
+              <h3 style="font-size:var(--text-base); font-weight:700;">Free Delivery Over ₹999</h3>
+              <p style="font-size:var(--text-xs); color:var(--text-muted); margin-top:4px;">Flat ₹49 shipping below ₹999, or use code FREESHIP.</p>
+            </div>
+          </div>
+          <div class="benefit-card">
+            <div class="benefit-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div>
+              <h3 style="font-size:var(--text-base); font-weight:700;">Secure Payments</h3>
+              <p style="font-size:var(--text-xs); color:var(--text-muted); margin-top:4px;">Pay via UPI, Debit/Credit Card, or Cash on Delivery.</p>
+            </div>
+          </div>
+          <div class="benefit-card">
+            <div class="benefit-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+            </div>
+            <div>
+              <h3 style="font-size:var(--text-base); font-weight:700;">Easy Returns</h3>
+              <p style="font-size:var(--text-xs); color:var(--text-muted); margin-top:4px;">Instant cancellation on Pending orders with automatic stock sync.</p>
+            </div>
+          </div>
+          <div class="benefit-card">
+            <div class="benefit-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <div>
+              <h3 style="font-size:var(--text-base); font-weight:700;">24/7 Support</h3>
+              <p style="font-size:var(--text-xs); color:var(--text-muted); margin-top:4px;">Track live order milestones right from your account profile.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Newsletter Signup -->
+    <section class="section section--compact">
+      <div class="container">
+        <div class="newsletter-box">
+          <div>
+            <h2 style="font-size:var(--text-xl); font-weight:800;">Get Exclusive Deals in Your Inbox</h2>
+            <p style="font-size:var(--text-sm); color:var(--text-muted); margin-top:4px;">Subscribe for early access to seasonal price drops and new arrivals.</p>
+          </div>
+          <form id="newsletter-form" class="newsletter-form" novalidate>
+            <div style="flex:1;">
+              <label for="newsletter-email" class="sr-only">Email address</label>
+              <input type="email" id="newsletter-email" class="form-control" placeholder="Enter your email address">
+              <div id="newsletter-error" class="form-error"></div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="align-self:flex-start;">Subscribe</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/storage.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/utils.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/wishlist.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/products.js" defer></script>
+  <script defer>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.ShopProducts) window.ShopProducts.renderHomePage();
+    });
+  </script>
+</body>
+</html>
