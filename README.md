@@ -213,7 +213,7 @@ On first visit, `js/data.js` seeds the catalog, coupons, 2 demo customers, and 1
 
 ## Project Information
 
-- **Student Name**: `<Your Name>`
+- **Student Name**: `Om Jawale`
 - **Roll / Enrollment Number**: `<Your Roll / Enrollment Number>`
 - **Course**: MCA, Semester 1
 - **Subject**: Web Development
