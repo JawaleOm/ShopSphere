@@ -89,14 +89,14 @@
 
 ## Screenshots
 
-> Save `1440px` desktop screenshots inside `docs/screenshots/` using the filenames below to replace the placeholder previews.
+Screenshots captured from the live demo at 1440px width.
 
 | Storefront Home | Shop & Filters |
 | :---: | :---: |
 | ![Home Screenshot](docs/screenshots/home.png) | ![Shop Screenshot](docs/screenshots/shop.png) |
 | **Shopping Cart** | **Checkout Flow** |
 | ![Cart Screenshot](docs/screenshots/cart.png) | ![Checkout Screenshot](docs/screenshots/checkout.png) |
-| **Admin Dashboard** | **Admin Products CRUD** |
+| **Admin Dashboard** *(requires demo admin login)* | **Admin Products CRUD** *(requires demo admin login)* |
 | ![Admin Dashboard Screenshot](docs/screenshots/admin-dashboard.png) | ![Admin Products Screenshot](docs/screenshots/admin-products.png) |
 
 ---
