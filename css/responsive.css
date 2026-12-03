@@ -1,0 +1,232 @@
+/* ==========================================================================
+   ShopSphere Responsive Breakpoints
+   Desktop 1200px+, Laptop 992-1199px, Tablet 768-991px, Mobile <768px, Small <480px
+   Zero horizontal overflow across 320px to 1440px+
+   ========================================================================== */
+
+/* Laptop: 992px - 1199px */
+@media (max-width: 1199px) {
+  .product-grid,
+  .trending-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .category-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .benefits-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .dashboard-lists-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Tablet & Below: <= 991px */
+@media (max-width: 991px) {
+  .hamburger-btn {
+    display: inline-flex;
+  }
+
+  .main-nav {
+    display: none;
+  }
+
+  .header-inner {
+    flex-wrap: wrap;
+    padding-block: var(--space-2);
+  }
+
+  .header-search {
+    order: 3;
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero-subtext {
+    margin-inline: auto;
+  }
+
+  .hero-cta-group,
+  .hero-stats {
+    justify-content: center;
+  }
+
+  .shop-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .mobile-filter-toggle {
+    display: inline-flex;
+  }
+
+  .filter-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(320px, 88vw);
+    z-index: 1100;
+    border-radius: 0;
+    overflow-y: auto;
+    transform: translateX(-100%);
+    transition: transform var(--transition-base);
+  }
+
+  .filter-sidebar.open {
+    transform: translateX(0);
+  }
+
+  .product-detail-card {
+    grid-template-columns: 1fr;
+  }
+
+  .cart-layout,
+  .checkout-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-card {
+    position: static;
+  }
+
+  .coupon-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Admin collapse sidebar */
+  .admin-sidebar {
+    transform: translateX(-100%);
+  }
+
+  .admin-sidebar.open {
+    transform: translateX(0);
+  }
+
+  .admin-main {
+    margin-left: 0;
+  }
+
+  .admin-menu-btn {
+    display: inline-flex;
+  }
+
+  .charts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile: < 768px */
+@media (max-width: 767px) {
+  .container {
+    padding-inline: var(--space-4);
+  }
+
+  .section {
+    padding-block: var(--space-8);
+  }
+
+  .product-grid,
+  .trending-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  .category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .benefits-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid-2,
+  .payment-methods-grid,
+  .admin-inline-form-grid,
+  .admin-coupon-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cart-item-row {
+    grid-template-columns: 72px 1fr;
+    gap: var(--space-3);
+  }
+
+  .cart-item-row .qty-stepper,
+  .cart-item-row .cart-line-total,
+  .cart-item-row .cart-remove-btn {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .stats-grid,
+  .stats-grid--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-content {
+    padding: var(--space-4);
+  }
+
+  .admin-topbar {
+    padding-inline: var(--space-4);
+  }
+
+  .newsletter-form {
+    flex-direction: column;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .auth-header-links .btn {
+    padding-inline: 10px;
+    font-size: var(--text-xs);
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+}
+
+/* Small Mobile: < 480px */
+@media (max-width: 479px) {
+  .product-grid,
+  .trending-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-grid,
+  .stats-grid--4 {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-card,
+  .success-card,
+  .admin-login-card {
+    padding: var(--space-5);
+  }
+
+  .hero-title {
+    font-size: 1.75rem;
+  }
+
+  .brand-link img {
+    height: 32px;
+  }
+}
