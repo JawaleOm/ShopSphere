@@ -215,8 +215,8 @@ On first visit, `js/data.js` seeds the catalog, coupons, 2 demo customers, and 1
 
 - **Student Name**: `Om Jawale`
 - **Roll Number**: `80`
-- **Course**: MCA, Semester 1
-- **Subject**: Client-Side Web Development
+- **Course**: `MCA, Semester 1`
+- **Subject**: `Client-Side Web Development`
 - **Institution**: `BHARATI VIDYAPEETH (DEEMED TO BE UNIVERSITY)
 INSTITUTE OF MANAGEMENT AND ENTREPRENEURSHIP DEVELOPMENT (IMED), PUNE
 `
