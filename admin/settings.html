@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings | ShopSphere Admin</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/logo/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body class="admin-body">
+  <div class="admin-shell">
+    <div id="admin-sidebar-mount"></div>
+    <div class="admin-main">
+      <div id="admin-topbar-mount"></div>
+
+      <main class="admin-content" style="display:flex;flex-direction:column;gap:var(--space-5);">
+        <div class="form-grid-2" style="align-items:start;">
+          <form id="admin-store-settings-form" class="card">
+            <h2 style="font-size:var(--text-lg);font-weight:700;margin-bottom:var(--space-4);">Storefront Configuration</h2>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label" for="set-store-name">Store Name</label>
+                <input type="text" id="set-store-name" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="set-currency">Currency Symbol</label>
+                <input type="text" id="set-currency" class="form-control" maxlength="4" required>
+              </div>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label" for="set-delivery-charge">Delivery Charge</label>
+                <input type="number" id="set-delivery-charge" class="form-control" min="0" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="set-free-threshold">Free Delivery Threshold</label>
+                <input type="number" id="set-free-threshold" class="form-control" min="0" required>
+              </div>
+            </div>
+            <div class="form-group" style="max-width:220px;">
+              <label class="form-label" for="set-low-stock">Low Stock Threshold</label>
+              <input type="number" id="set-low-stock" class="form-control" min="1" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Settings</button>
+          </form>
+
+          <div style="display:flex;flex-direction:column;gap:var(--space-5);">
+            <form id="admin-password-form" class="card">
+              <h2 style="font-size:var(--text-lg);font-weight:700;margin-bottom:var(--space-4);">Change Admin Password (Demo)</h2>
+              <div class="form-group">
+                <label class="form-label" for="adm-pwd-cur">Current Password</label>
+                <input type="password" id="adm-pwd-cur" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="adm-pwd-new">New Password (min 6 chars)</label>
+                <input type="password" id="adm-pwd-new" class="form-control" required>
+              </div>
+              <button type="submit" class="btn btn-secondary">Update Admin Password</button>
+            </form>
+
+            <section class="card" style="border-color:#fecaca;">
+              <h2 style="font-size:var(--text-base);font-weight:700;color:var(--danger);margin-bottom:6px;">Demo Data Reset</h2>
+              <p style="font-size:var(--text-xs);color:var(--text-muted);margin-bottom:12px;">
+                Restore the default 30 products, 6 categories, coupons, demo customers, and sample orders.
+              </p>
+              <button type="button" id="admin-reset-demo-btn" class="btn btn-danger btn-sm">Reset Demo Data</button>
+            </section>
+          </div>
+        </div>
+
+        <section class="card">
+          <h2 style="font-size:var(--text-lg);font-weight:700;margin-bottom:var(--space-4);">Coupon Management</h2>
+          <form id="admin-add-coupon-form" class="admin-coupon-form-grid" style="margin-bottom:var(--space-5);">
+            <div>
+              <label class="form-label" for="cp-code">Code</label>
+              <input type="text" id="cp-code" class="form-control" placeholder="FESTIVE15" style="text-transform:uppercase;" required>
+            </div>
+            <div>
+              <label class="form-label" for="cp-type">Type</label>
+              <select id="cp-type" class="form-control">
+                <option value="percent">Percent (%)</option>
+                <option value="flat">Flat (₹)</option>
+                <option value="freeship">Free Shipping</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label" for="cp-value">Value</label>
+              <input type="number" id="cp-value" class="form-control" min="0" value="15">
+            </div>
+            <div>
+              <label class="form-label" for="cp-min">Min Order</label>
+              <input type="number" id="cp-min" class="form-control" min="0" value="500">
+            </div>
+            <div>
+              <label class="form-label" for="cp-desc">Description</label>
+              <input type="text" id="cp-desc" class="form-control" placeholder="15% off festive orders">
+            </div>
+            <button type="submit" class="btn btn-primary">Add Coupon</button>
+          </form>
+
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr><th>Code</th><th>Type</th><th>Value</th><th>Min Order</th><th>Status</th><th>Action</th></tr>
+              </thead>
+              <tbody id="admin-coupons-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/storage.js" defer></script>
+  <script src="../js/data.js" defer></script>
+  <script src="../js/utils.js" defer></script>
+  <script src="../js/auth.js" defer></script>
+  <script src="../js/admin-common.js" defer></script>
+  <script src="../js/admin-settings.js" defer></script>
+  <script defer>
+    document.addEventListener('DOMContentLoaded', () => {
+      window.AdminSettings.initAdminSettings();
+    });
+  </script>
+</body>
+</html>

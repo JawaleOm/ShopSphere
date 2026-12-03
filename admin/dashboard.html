@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Overview | ShopSphere Admin</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/logo/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body class="admin-body">
+  <div class="admin-shell">
+    <div id="admin-sidebar-mount"></div>
+    <div class="admin-main">
+      <div id="admin-topbar-mount"></div>
+
+      <main class="admin-content">
+        <div class="stats-grid" id="dashboard-stats-grid"></div>
+
+        <div class="charts-grid">
+          <section class="chart-card">
+            <h2 style="font-size:var(--text-base);font-weight:700;margin-bottom:var(--space-4);">Revenue Trend (Last 6 Months)</h2>
+            <div class="chart-canvas-wrap"><canvas id="chart-revenue-trend"></canvas></div>
+          </section>
+          <section class="chart-card">
+            <h2 style="font-size:var(--text-base);font-weight:700;margin-bottom:var(--space-4);">Monthly Orders Volume</h2>
+            <div class="chart-canvas-wrap"><canvas id="chart-monthly-sales"></canvas></div>
+          </section>
+          <section class="chart-card">
+            <h2 style="font-size:var(--text-base);font-weight:700;margin-bottom:var(--space-4);">Order Status Distribution</h2>
+            <div class="chart-canvas-wrap"><canvas id="chart-order-status"></canvas></div>
+          </section>
+          <section class="chart-card">
+            <h2 style="font-size:var(--text-base);font-weight:700;margin-bottom:var(--space-4);">Sales by Category</h2>
+            <div class="chart-canvas-wrap"><canvas id="chart-category-sales"></canvas></div>
+          </section>
+        </div>
+
+        <div class="dashboard-lists-grid">
+          <section class="card">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-4);">
+              <h2 style="font-size:var(--text-base);font-weight:700;">Recent Orders</h2>
+              <a href="orders.html" class="btn btn-outline btn-sm">View All</a>
+            </div>
+            <div class="table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Order ID</th><th>Customer</th><th>Date</th><th>Amount</th><th>Status</th></tr>
+                </thead>
+                <tbody id="dash-recent-orders-body"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <div style="display:flex;flex-direction:column;gap:var(--space-5);">
+            <section class="card">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-3);">
+                <h2 style="font-size:var(--text-base);font-weight:700;">Top-Selling Products</h2>
+                <a href="products.html" class="btn btn-outline btn-sm">Catalog</a>
+              </div>
+              <div id="dash-top-products-list"></div>
+            </section>
+
+            <section class="card">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-3);">
+                <h2 style="font-size:var(--text-base);font-weight:700;">Recent Customers</h2>
+                <a href="customers.html" class="btn btn-outline btn-sm">View All</a>
+              </div>
+              <div class="table-wrapper">
+                <table class="data-table">
+                  <thead><tr><th>Name</th><th>Email</th><th>Joined</th></tr></thead>
+                  <tbody id="dash-recent-customers-body"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+  <script src="../js/storage.js" defer></script>
+  <script src="../js/data.js" defer></script>
+  <script src="../js/utils.js" defer></script>
+  <script src="../js/auth.js" defer></script>
+  <script src="../js/admin-common.js" defer></script>
+  <script src="../js/dashboard.js" defer></script>
+  <script defer>
+    document.addEventListener('DOMContentLoaded', () => {
+      window.AdminDashboard.initDashboard();
+    });
+  </script>
+</body>
+</html>

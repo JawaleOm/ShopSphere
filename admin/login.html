@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login | ShopSphere</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/logo/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body class="admin-login-page">
+  <div class="admin-login-card">
+    <div style="text-align:center;margin-bottom:var(--space-6);">
+      <img src="../assets/logo/logo.svg" alt="ShopSphere Logo" style="height:40px;margin-inline:auto;margin-bottom:var(--space-3);">
+      <h1 style="font-size:var(--text-2xl);font-weight:800;">Admin Control Center</h1>
+      <p style="font-size:var(--text-sm);color:var(--text-muted);margin-top:4px;">Sign in to manage catalog, orders, and analytics</p>
+    </div>
+
+    <form id="admin-login-form" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="adm-email">Admin Email</label>
+        <input type="email" id="adm-email" class="form-control" placeholder="admin@shopsphere.com" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="adm-pass">Password</label>
+        <div class="input-with-action">
+          <input type="password" id="adm-pass" class="form-control" placeholder="Enter admin password" required>
+          <button type="button" class="input-action-btn" id="adm-toggle-pwd" aria-label="Show password">Show</button>
+        </div>
+      </div>
+
+      <div id="adm-login-error" class="form-error" style="margin-bottom:10px;"></div>
+      <button type="submit" class="btn btn-primary btn-lg btn-block">Sign In to Admin</button>
+    </form>
+
+    <div style="margin-top:var(--space-4);padding:var(--space-3);background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);font-size:var(--text-xs);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+      <div>
+        <strong>Demo Credentials:</strong><br>
+        <code>admin@shopsphere.com</code> / <code>admin123</code>
+      </div>
+      <button type="button" id="adm-demo-fill" class="btn btn-outline btn-sm">Auto-Fill</button>
+    </div>
+
+    <div style="text-align:center;margin-top:var(--space-5);font-size:var(--text-sm);">
+      <a href="../index.html" style="color:var(--primary);font-weight:600;">&larr; Return to Storefront</a>
+    </div>
+  </div>
+
+  <script src="../js/storage.js" defer></script>
+  <script src="../js/data.js" defer></script>
+  <script src="../js/utils.js" defer></script>
+  <script src="../js/auth.js" defer></script>
+  <script defer>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.ShopAuth.isAdminLoggedIn()) {
+        window.location.replace('dashboard.html');
+        return;
+      }
+
+      const form = document.getElementById('admin-login-form');
+      const emailEl = document.getElementById('adm-email');
+      const passEl = document.getElementById('adm-pass');
+      const errEl = document.getElementById('adm-login-error');
+      const toggleBtn = document.getElementById('adm-toggle-pwd');
+
+      toggleBtn.addEventListener('click', () => {
+        const isPass = passEl.type === 'password';
+        passEl.type = isPass ? 'text' : 'password';
+        toggleBtn.textContent = isPass ? 'Hide' : 'Show';
+      });
+
+      document.getElementById('adm-demo-fill').addEventListener('click', () => {
+        emailEl.value = 'admin@shopsphere.com';
+        passEl.value = 'admin123';
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        errEl.textContent = '';
+        const res = window.ShopAuth.adminLogin(emailEl.value, passEl.value);
+        if (!res.ok) {
+          errEl.textContent = res.message;
+          window.ShopUtils.showToast(res.message, 'error');
+          return;
+        }
+        window.ShopUtils.showToast('Signed in to Admin Portal.', 'success');
+        setTimeout(() => { window.location.href = 'dashboard.html'; }, 300);
+      });
+    });
+  </script>
+</body>
+</html>

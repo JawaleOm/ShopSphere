@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventory | ShopSphere Admin</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/logo/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body class="admin-body">
+  <div class="admin-shell">
+    <div id="admin-sidebar-mount"></div>
+    <div class="admin-main">
+      <div id="admin-topbar-mount"></div>
+
+      <main class="admin-content">
+        <div class="alert-banner" id="inventory-alert-banner" style="display:none;"></div>
+
+        <div class="card">
+          <div class="admin-toolbar">
+            <div class="admin-filters">
+              <input type="search" id="inventory-search-input" class="form-control" placeholder="Search product or category..." style="max-width:260px;">
+              <select id="inventory-filter-select" class="form-control" style="max-width:210px;">
+                <option value="all">All Stock Levels</option>
+                <option value="low-out">Low &amp; Out of Stock</option>
+                <option value="out">Out of Stock Only</option>
+                <option value="healthy">Healthy Stock Only</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Stock Level</th>
+                  <th>Status</th>
+                  <th>Update Stock</th>
+                </tr>
+              </thead>
+              <tbody id="admin-inventory-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/storage.js" defer></script>
+  <script src="../js/data.js" defer></script>
+  <script src="../js/utils.js" defer></script>
+  <script src="../js/auth.js" defer></script>
+  <script src="../js/admin-common.js" defer></script>
+  <script src="../js/admin-inventory.js" defer></script>
+  <script defer>
+    document.addEventListener('DOMContentLoaded', () => {
+      window.AdminInventory.initAdminInventory();
+    });
+  </script>
+</body>
+</html>
