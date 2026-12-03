@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile &amp; Orders | ShopSphere</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="section">
+    <div class="container">
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:var(--space-3); margin-bottom:var(--space-5);">
+        <div>
+          <h1 class="section-title" id="profile-greeting">My Account</h1>
+          <p class="section-subtitle" id="profile-subtitle"></p>
+        </div>
+        <div style="display:flex; gap:var(--space-3); align-items:center;">
+          <a href="wishlist.html" class="btn btn-outline btn-sm" id="profile-wish-link">Wishlist</a>
+          <button type="button" id="profile-logout-btn" class="btn btn-outline btn-sm" style="color:var(--danger);">Logout</button>
+        </div>
+      </div>
+
+      <div class="tabs-nav" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="details" role="tab">Profile Details</button>
+        <button type="button" class="tab-btn" data-tab="orders" role="tab">My Orders</button>
+      </div>
+
+      <!-- Profile Details Tab -->
+      <section id="tab-panel-details" class="form-grid-2" style="align-items:start;">
+        <form id="profile-details-form" class="card" novalidate>
+          <h2 style="font-size:var(--text-lg); font-weight:700; margin-bottom:var(--space-4);">Personal &amp; Shipping Info</h2>
+          <div class="form-group">
+            <label class="form-label" for="prof-name">Full Name</label>
+            <input type="text" id="prof-name" class="form-control" required>
+            <span class="form-error" id="prof-name-err"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="prof-mobile">Mobile Number (10 digits)</label>
+            <input type="tel" id="prof-mobile" class="form-control" maxlength="10" required>
+            <span class="form-error" id="prof-mobile-err"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="prof-line">Address Line</label>
+            <input type="text" id="prof-line" class="form-control" placeholder="Flat/House No, Street, Landmark">
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="prof-city">City</label>
+              <input type="text" id="prof-city" class="form-control">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="prof-state">State</label>
+              <input type="text" id="prof-state" class="form-control" placeholder="e.g. Maharashtra">
+            </div>
+          </div>
+          <div class="form-group" style="max-width:200px;">
+            <label class="form-label" for="prof-pin">PIN Code</label>
+            <input type="text" id="prof-pin" class="form-control" maxlength="6">
+            <span class="form-error" id="prof-pin-err"></span>
+          </div>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </form>
+
+        <form id="profile-password-form" class="card" novalidate>
+          <h2 style="font-size:var(--text-lg); font-weight:700; margin-bottom:var(--space-4);">Change Password</h2>
+          <div class="form-group">
+            <label class="form-label" for="pwd-current">Current Password</label>
+            <input type="password" id="pwd-current" class="form-control" required>
+            <span class="form-error" id="pwd-current-err"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="pwd-new">New Password (min 6 chars)</label>
+            <input type="password" id="pwd-new" class="form-control" required>
+            <span class="form-error" id="pwd-new-err"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="pwd-confirm">Confirm New Password</label>
+            <input type="password" id="pwd-confirm" class="form-control" required>
+            <span class="form-error" id="pwd-confirm-err"></span>
+          </div>
+          <button type="submit" class="btn btn-secondary">Update Password</button>
+        </form>
+      </section>
+
+      <!-- My Orders Tab -->
+      <section id="tab-panel-orders" style="display:none;">
+        <div id="profile-orders-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/storage.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/utils.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/wishlist.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/orders.js" defer></script>
+  <script defer>
+    document.addEventListener('DOMContentLoaded', () => {
+      const A = window.ShopAuth;
+      const U = window.ShopUtils;
+      if (!A.requireCustomerAuth('profile.html')) return;
+
+      const user = A.getCurrentUser();
+      document.getElementById('profile-greeting').textContent = `Hello, ${user.name}`;
+      document.getElementById('profile-subtitle').textContent = `${user.email} • Member since ${U.formatDate(user.registeredAt)}`;
+      const wishCount = window.ShopWishlist ? window.ShopWishlist.getWishlistIds().length : 0;
+      document.getElementById('profile-wish-link').textContent = `Wishlist (${wishCount})`;
+      document.getElementById('profile-logout-btn').addEventListener('click', () => A.logout(true));
+
+      // Pre-fill profile form
+      document.getElementById('prof-name').value = user.name || '';
+      document.getElementById('prof-mobile').value = user.mobile || '';
+      if (user.address) {
+        document.getElementById('prof-line').value = user.address.line || '';
+        document.getElementById('prof-city').value = user.address.city || '';
+        document.getElementById('prof-state').value = user.address.state || '';
+        document.getElementById('prof-pin').value = user.address.pin || '';
+      }
+
+      // Tabs
+      const tabBtns = document.querySelectorAll('[data-tab]');
+      const detailsPanel = document.getElementById('tab-panel-details');
+      const ordersPanel = document.getElementById('tab-panel-orders');
+
+      function switchTab(tab) {
+        tabBtns.forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
+        detailsPanel.style.display = tab === 'details' ? 'grid' : 'none';
+        ordersPanel.style.display = tab === 'orders' ? 'block' : 'none';
+        if (tab === 'orders' && window.ShopOrders) {
+          window.ShopOrders.renderCustomerOrdersList('profile-orders-list');
+        }
+      }
+
+      tabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          U.setQueryParams({ tab: btn.dataset.tab });
+          switchTab(btn.dataset.tab);
+        });
+      });
+
+      const initialTab = U.getQueryParam('tab') === 'orders' ? 'orders' : 'details';
+      switchTab(initialTab);
+
+      // Save Profile Details
+      document.getElementById('profile-details-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nameEl = document.getElementById('prof-name');
+        const mobileEl = document.getElementById('prof-mobile');
+        const pinEl = document.getElementById('prof-pin');
+        let ok = true;
+
+        if (nameEl.value.trim().length < 2) {
+          document.getElementById('prof-name-err').textContent = 'Enter a valid name.';
+          ok = false;
+        } else document.getElementById('prof-name-err').textContent = '';
+
+        if (!U.validators.mobile(mobileEl.value)) {
+          document.getElementById('prof-mobile-err').textContent = 'Enter a valid 10-digit Indian mobile.';
+          ok = false;
+        } else document.getElementById('prof-mobile-err').textContent = '';
+
+        if (pinEl.value.trim() && !U.validators.pin(pinEl.value)) {
+          document.getElementById('prof-pin-err').textContent = 'PIN code must be 6 digits.';
+          ok = false;
+        } else document.getElementById('prof-pin-err').textContent = '';
+
+        if (!ok) return;
+
+        A.updateProfile({
+          name: nameEl.value.trim(),
+          mobile: mobileEl.value.trim(),
+          address: {
+            line: document.getElementById('prof-line').value.trim(),
+            city: document.getElementById('prof-city').value.trim(),
+            state: document.getElementById('prof-state').value.trim(),
+            pin: pinEl.value.trim()
+          }
+        });
+        U.showToast('Profile updated!', 'success');
+        if (window.ShopLayout) window.ShopLayout.initLayout();
+      });
+
+      // Change Password
+      document.getElementById('profile-password-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const curEl = document.getElementById('pwd-current');
+        const newEl = document.getElementById('pwd-new');
+        const confEl = document.getElementById('pwd-confirm');
+        const fresh = A.getCurrentUser();
+
+        if (curEl.value !== fresh.password) {
+          document.getElementById('pwd-current-err').textContent = 'Current password is incorrect.';
+          return;
+        }
+        document.getElementById('pwd-current-err').textContent = '';
+
+        if (newEl.value.length < 6) {
+          document.getElementById('pwd-new-err').textContent = 'Minimum 6 characters required.';
+          return;
+        }
+        document.getElementById('pwd-new-err').textContent = '';
+
+        if (confEl.value !== newEl.value) {
+          document.getElementById('pwd-confirm-err').textContent = 'Passwords do not match.';
+          return;
+        }
+        document.getElementById('pwd-confirm-err').textContent = '';
+
+        A.updateProfile({ password: newEl.value });
+        e.target.reset();
+        U.showToast('Password updated successfully!', 'success');
+      });
+    });
+  </script>
+</body>
+</html>

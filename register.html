@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account | ShopSphere</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="auth-wrapper">
+    <div class="container">
+      <div class="auth-card" style="margin-inline:auto;">
+        <div style="text-align:center; margin-bottom:var(--space-6);">
+          <img src="assets/logo/logo.svg" alt="ShopSphere Logo" style="height:40px; margin-inline:auto; margin-bottom:var(--space-3);">
+          <h1 style="font-size:var(--text-2xl); font-weight:800;">Create Your Account</h1>
+          <p style="font-size:var(--text-sm); color:var(--text-muted); margin-top:4px;">Join ShopSphere for faster checkout and order tracking</p>
+        </div>
+
+        <form id="customer-register-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="reg-name">Full Name</label>
+            <input type="text" id="reg-name" class="form-control" placeholder="Aarav Kulkarni" required>
+            <span class="form-error" id="reg-name-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-email">Email Address</label>
+            <input type="email" id="reg-email" class="form-control" placeholder="aarav@example.com" required>
+            <span class="form-error" id="reg-email-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-mobile">Mobile Number (10 digits)</label>
+            <input type="tel" id="reg-mobile" class="form-control" maxlength="10" placeholder="9876543210" required>
+            <span class="form-error" id="reg-mobile-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-password">Password</label>
+            <div class="password-input-wrap">
+              <input type="password" id="reg-password" class="form-control" placeholder="Minimum 6 characters" required>
+              <button type="button" class="password-toggle-btn" data-toggle-pwd="reg-password" aria-label="Show password">Show</button>
+            </div>
+            <span id="password-strength-hint" style="font-size:var(--text-xs); color:var(--text-muted);">Minimum 6 characters</span>
+            <span class="form-error" id="reg-password-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-confirm">Confirm Password</label>
+            <div class="password-input-wrap">
+              <input type="password" id="reg-confirm" class="form-control" placeholder="Repeat password" required>
+              <button type="button" class="password-toggle-btn" data-toggle-pwd="reg-confirm" aria-label="Show password">Show</button>
+            </div>
+            <span class="form-error" id="reg-confirm-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label style="display:flex; align-items:flex-start; gap:8px; font-size:var(--text-xs); cursor:pointer;">
+              <input type="checkbox" id="reg-terms" style="margin-top:2px;">
+              <span>I understand this is a browser-based demo store using LocalStorage.</span>
+            </label>
+            <span class="form-error" id="reg-terms-error"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block">Create Account</button>
+        </form>
+
+        <div style="text-align:center; margin-top:var(--space-5); font-size:var(--text-sm); color:var(--text-muted);">
+          Already have an account? <a href="login.html" style="color:var(--primary); font-weight:700;">Sign in</a>
+        </div>
+
+        <div class="auth-demo-note">
+          Demo authentication stored in LocalStorage. Not production-grade security.
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/storage.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/utils.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/wishlist.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script defer>
+    document.addEventListener('DOMContentLoaded', () => {
+      const U = window.ShopUtils;
+      const A = window.ShopAuth;
+      const form = document.getElementById('customer-register-form');
+
+      form.querySelectorAll('[data-toggle-pwd]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const inp = document.getElementById(btn.dataset.togglePwd);
+          const isPass = inp.type === 'password';
+          inp.type = isPass ? 'text' : 'password';
+          btn.textContent = isPass ? 'Hide' : 'Show';
+        });
+      });
+
+      const nameEl = document.getElementById('reg-name');
+      const emailEl = document.getElementById('reg-email');
+      const mobileEl = document.getElementById('reg-mobile');
+      const passEl = document.getElementById('reg-password');
+      const confirmEl = document.getElementById('reg-confirm');
+      const termsEl = document.getElementById('reg-terms');
+      const hintEl = document.getElementById('password-strength-hint');
+
+      passEl.addEventListener('input', () => {
+        const v = passEl.value;
+        if (!v) { hintEl.textContent = 'Minimum 6 characters'; hintEl.style.color = 'var(--text-muted)'; }
+        else if (v.length < 6) { hintEl.textContent = 'Too short (min 6 characters)'; hintEl.style.color = 'var(--danger)'; }
+        else if (v.length >= 8 && /[A-Z]/.test(v) && /\d/.test(v)) { hintEl.textContent = 'Strong password'; hintEl.style.color = 'var(--success)'; }
+        else { hintEl.textContent = 'Good password'; hintEl.style.color = 'var(--warning)'; }
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        let firstInvalid = null;
+
+        const validate = (el, errId, ok, msg) => {
+          const errEl = document.getElementById(errId);
+          if (!ok) {
+            el.classList.add('is-invalid');
+            errEl.textContent = msg;
+            if (!firstInvalid) firstInvalid = el;
+          } else {
+            el.classList.remove('is-invalid');
+            errEl.textContent = '';
+          }
+        };
+
+        validate(nameEl, 'reg-name-error', nameEl.value.trim().length >= 2, 'Enter your full name.');
+        validate(emailEl, 'reg-email-error', U.validators.email(emailEl.value), 'Enter a valid email address.');
+        validate(mobileEl, 'reg-mobile-error', U.validators.mobile(mobileEl.value), 'Enter a valid 10-digit Indian mobile (starts with 6-9).');
+        validate(passEl, 'reg-password-error', passEl.value.length >= 6, 'Password must be at least 6 characters.');
+        validate(confirmEl, 'reg-confirm-error', confirmEl.value === passEl.value && confirmEl.value.length > 0, 'Passwords do not match.');
+
+        const termsErr = document.getElementById('reg-terms-error');
+        if (!termsEl.checked) {
+          termsErr.textContent = 'Please accept the demo terms.';
+          if (!firstInvalid) firstInvalid = termsEl;
+        } else {
+          termsErr.textContent = '';
+        }
+
+        if (firstInvalid) { firstInvalid.focus(); return; }
+
+        const res = A.register({
+          name: nameEl.value,
+          email: emailEl.value,
+          mobile: mobileEl.value,
+          password: passEl.value
+        });
+        if (!res.ok) {
+          emailEl.classList.add('is-invalid');
+          document.getElementById('reg-email-error').textContent = res.message;
+          U.showToast(res.message, 'error');
+          emailEl.focus();
+          return;
+        }
+
+        U.showToast('Account created! Welcome to ShopSphere.', 'success');
+        const redir = U.getQueryParam('redirect');
+        setTimeout(() => {
+          window.location.href = redir === 'checkout' || redir === 'checkout.html' ? 'checkout.html' : 'index.html';
+        }, 350);
+      });
+    });
+  </script>
+</body>
+</html>

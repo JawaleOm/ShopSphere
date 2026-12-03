@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Login | ShopSphere</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="auth-wrapper">
+    <div class="container">
+      <div class="auth-card" style="margin-inline:auto;">
+        <div style="text-align:center; margin-bottom:var(--space-6);">
+          <img src="assets/logo/logo.svg" alt="ShopSphere Logo" style="height:40px; margin-inline:auto; margin-bottom:var(--space-3);">
+          <h1 style="font-size:var(--text-2xl); font-weight:800;">Welcome Back</h1>
+          <p style="font-size:var(--text-sm); color:var(--text-muted); margin-top:4px;">Sign in to manage orders, wishlist, and checkout</p>
+        </div>
+
+        <form id="customer-login-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="login-email">Email Address</label>
+            <input type="email" id="login-email" class="form-control" placeholder="rahul@example.com" required>
+            <span class="form-error" id="login-email-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="login-password">Password</label>
+            <div class="password-input-wrap">
+              <input type="password" id="login-password" class="form-control" placeholder="Enter your password" required>
+              <button type="button" class="password-toggle-btn" id="toggle-login-pwd" aria-label="Show password">Show</button>
+            </div>
+            <span class="form-error" id="login-password-error"></span>
+          </div>
+
+          <div id="login-form-error" class="form-error" style="margin-bottom:var(--space-3);"></div>
+          <button type="submit" class="btn btn-primary btn-lg btn-block">Sign In</button>
+        </form>
+
+        <div style="margin-top:var(--space-4); padding:var(--space-3); background:var(--bg); border:1px solid var(--border); border-radius:var(--radius-sm); font-size:var(--text-xs); display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+          <div>
+            <strong>Demo Customer:</strong><br>
+            <code>rahul@example.com</code> / <code>password123</code>
+          </div>
+          <button type="button" id="fill-demo-customer" class="btn btn-outline btn-sm">Auto-Fill</button>
+        </div>
+
+        <div style="text-align:center; margin-top:var(--space-5); font-size:var(--text-sm); color:var(--text-muted);">
+          New to ShopSphere? <a href="register.html" style="color:var(--primary); font-weight:700;">Create an account</a>
+        </div>
+        <div style="text-align:center; margin-top:var(--space-2); font-size:var(--text-xs);">
+          Store Administrator? <a href="admin/login.html" style="color:var(--secondary); font-weight:600;">Admin Login</a>
+        </div>
+
+        <div class="auth-demo-note">
+          Demo authentication stored in LocalStorage. Not production-grade security.
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/storage.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/utils.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/wishlist.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script defer>
+    document.addEventListener('DOMContentLoaded', () => {
+      const U = window.ShopUtils;
+      const A = window.ShopAuth;
+      if (A.isLoggedIn()) {
+        const redir = U.getQueryParam('redirect');
+        window.location.replace(redir === 'checkout' || redir === 'checkout.html' ? 'checkout.html' : 'profile.html');
+        return;
+      }
+
+      const form = document.getElementById('customer-login-form');
+      const emailEl = document.getElementById('login-email');
+      const passEl = document.getElementById('login-password');
+      const emailErr = document.getElementById('login-email-error');
+      const passErr = document.getElementById('login-password-error');
+      const formErr = document.getElementById('login-form-error');
+      const toggleBtn = document.getElementById('toggle-login-pwd');
+
+      toggleBtn.addEventListener('click', () => {
+        const isPass = passEl.type === 'password';
+        passEl.type = isPass ? 'text' : 'password';
+        toggleBtn.textContent = isPass ? 'Hide' : 'Show';
+      });
+
+      document.getElementById('fill-demo-customer').addEventListener('click', () => {
+        emailEl.value = 'rahul@example.com';
+        passEl.value = 'password123';
+        emailErr.textContent = '';
+        passErr.textContent = '';
+        emailEl.classList.remove('is-invalid');
+        passEl.classList.remove('is-invalid');
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        formErr.textContent = '';
+        let ok = true;
+        if (!U.validators.email(emailEl.value)) {
+          emailEl.classList.add('is-invalid');
+          emailErr.textContent = 'Enter a valid email address.';
+          ok = false;
+        } else {
+          emailEl.classList.remove('is-invalid');
+          emailErr.textContent = '';
+        }
+        if (!passEl.value) {
+          passEl.classList.add('is-invalid');
+          passErr.textContent = 'Password is required.';
+          ok = false;
+        } else {
+          passEl.classList.remove('is-invalid');
+          passErr.textContent = '';
+        }
+        if (!ok) return;
+
+        const res = A.login(emailEl.value, passEl.value);
+        if (!res.ok) {
+          formErr.textContent = res.message;
+          U.showToast(res.message, 'error');
+          return;
+        }
+        U.showToast(`Welcome back, ${res.user.name}!`, 'success');
+        const redir = U.getQueryParam('redirect');
+        setTimeout(() => {
+          if (redir === 'checkout' || redir === 'checkout.html') window.location.href = 'checkout.html';
+          else if (redir) window.location.href = redir.endsWith('.html') ? redir : `${redir}.html`;
+          else window.location.href = 'index.html';
+        }, 350);
+      });
+    });
+  </script>
+</body>
+</html>
