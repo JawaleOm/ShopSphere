@@ -214,11 +214,13 @@ On first visit, `js/data.js` seeds the catalog, coupons, 2 demo customers, and 1
 ## Project Information
 
 - **Student Name**: `Om Jawale`
-- **Roll / Enrollment Number**: `<Your Roll / Enrollment Number>`
+- **Roll Number**: `80`
 - **Course**: MCA, Semester 1
-- **Subject**: Web Development
-- **Institution**: `<Your Institution Name>`
-- **Faculty Guide**: `<Guide / Faculty Name>`
+- **Subject**: Client-Side Web Development
+- **Institution**: `BHARATI VIDYAPEETH (DEEMED TO BE UNIVERSITY)
+INSTITUTE OF MANAGEMENT AND ENTREPRENEURSHIP DEVELOPMENT (IMED), PUNE
+`
+- **Faculty Guide**: `Mrs. Swati Desai`
 
 ---
 
