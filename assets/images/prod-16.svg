@@ -1,0 +1,17 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' width='400' height='300'>
+  <defs>
+    <linearGradient id='g-prod-16' x1='0' y1='0' x2='1' y2='1'>
+      <stop offset='0%' stop-color='#fdf4ff'/>
+      <stop offset='100%' stop-color='#f5d0fe'/>
+    </linearGradient>
+  </defs>
+  <rect width='400' height='300' fill='url(#g-prod-16)'/>
+  <circle cx='330' cy='58' r='48' fill='#ffffff' fill-opacity='0.35'/>
+  <circle cx='68' cy='252' r='62' fill='#ffffff' fill-opacity='0.3'/>
+  
+            <rect x='186' y='74' width='28' height='28' rx='6' fill='#1e293b'/>
+            <rect x='176' y='100' width='48' height='18' rx='4' fill='#e879f9'/>
+            <rect x='158' y='118' width='84' height='116' rx='16' fill='#86198f'/>
+            <rect x='172' y='146' width='56' height='58' rx='8' fill='#ffffff' fill-opacity='0.92'/>
+            <circle cx='200' cy='175' r='12' fill='#e879f9'/>
+</svg>

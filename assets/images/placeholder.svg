@@ -1,0 +1,13 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' width='400' height='300'>
+  <defs>
+    <linearGradient id='bg' x1='0' y1='0' x2='1' y2='1'>
+      <stop offset='0%' stop-color='#eef2ff'/>
+      <stop offset='100%' stop-color='#f3e8ff'/>
+    </linearGradient>
+  </defs>
+  <rect width='400' height='300' fill='url(#bg)' rx='16'/>
+  <circle cx='200' cy='135' r='44' fill='#3f2fa8' fill-opacity='0.12'/>
+  <path d='M178 122H222L226 156C226.4 159 224 162 221 162H179C176 162 173.6 159 174 156L178 122Z' fill='none' stroke='#3f2fa8' stroke-width='3' stroke-linejoin='round'/>
+  <path d='M189 122V115C189 109 194 104 200 104C206 104 211 109 211 115V122' fill='none' stroke='#7c3aed' stroke-width='3' stroke-linecap='round'/>
+  <text x='200' y='198' text-anchor='middle' font-family='Inter, sans-serif' font-size='14' font-weight='600' fill='#3f2fa8'>ShopSphere Product</text>
+</svg>

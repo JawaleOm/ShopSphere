@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 56" width="240" height="56" fill="none" role="img" aria-label="ShopSphere Logo">
+  <defs>
+    <linearGradient id="ss-full-grad" x1="4" y1="4" x2="48" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3f2fa8"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="ss-full-orbit" x1="8" y1="38" x2="46" y2="18" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5eead4"/>
+      <stop offset="100%" stop-color="#60a5fa"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(4, 4)">
+    <circle cx="24" cy="24" r="22" fill="url(#ss-full-grad)"/>
+    <ellipse cx="24" cy="25.5" rx="19" ry="6.2" transform="rotate(-18 24 25.5)" stroke="url(#ss-full-orbit)" stroke-width="2" stroke-opacity="0.9"/>
+    <path d="M15.5 19C15.5 18.1716 16.1716 17.5 17 17.5H31C31.8284 17.5 32.5 18.1716 32.5 19L34.2 34.4C34.3 35.25 33.63 36 32.78 36H15.22C14.37 36 13.7 35.25 13.8 34.4L15.5 19Z" fill="#ffffff"/>
+    <path d="M19.8 17.5V15.5C19.8 13.0147 21.6804 11 24 11C26.3196 11 28.2 13.0147 28.2 15.5V17.5" stroke="#5eead4" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M20.5 22.5C20.5 25.2 27.5 25.2 27.5 22.5" stroke="#3f2fa8" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <text x="60" y="35" font-family="Inter, Poppins, -apple-system, BlinkMacSystemFont, sans-serif" font-size="25" font-weight="800" letter-spacing="-0.6" fill="#1f2430">Shop<tspan fill="#3f2fa8">Sphere</tspan></text>
+</svg>

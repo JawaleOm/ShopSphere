@@ -1,0 +1,15 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' width='400' height='300'>
+  <defs>
+    <linearGradient id='g-prod-06' x1='0' y1='0' x2='1' y2='1'>
+      <stop offset='0%' stop-color='#fdf2f8'/>
+      <stop offset='100%' stop-color='#fbcfe8'/>
+    </linearGradient>
+  </defs>
+  <rect width='400' height='300' fill='url(#g-prod-06)'/>
+  <circle cx='330' cy='58' r='48' fill='#ffffff' fill-opacity='0.35'/>
+  <circle cx='68' cy='252' r='62' fill='#ffffff' fill-opacity='0.3'/>
+  
+            <path d='M155 95L120 120L102 186L132 195L145 148V232H255V148L268 195L298 186L280 120L245 95L222 108H178L155 95Z' fill='#9d174d'/>
+            <path d='M200 108V232' stroke='#f472b6' stroke-width='4'/>
+            <path d='M178 108L200 130L222 108' stroke='#ffffff' stroke-width='3' fill='none'/>
+</svg>

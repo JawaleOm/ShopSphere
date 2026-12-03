@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="ShopSphere Logo Mark">
+  <defs>
+    <linearGradient id="ss-sphere-grad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3f2fa8"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="ss-orbit-grad" x1="10" y1="42" x2="54" y2="20" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5eead4"/>
+      <stop offset="100%" stop-color="#60a5fa"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer sphere -->
+  <circle cx="32" cy="32" r="28" fill="url(#ss-sphere-grad)"/>
+  <!-- Subtle orbital ring representing the Sphere -->
+  <ellipse cx="32" cy="34" rx="24" ry="8" transform="rotate(-18 32 34)" stroke="url(#ss-orbit-grad)" stroke-width="2.5" stroke-opacity="0.85"/>
+  <!-- Shopping bag silhouette -->
+  <path d="M21 25C21 23.8954 21.8954 23 23 23H41C42.1046 23 43 23.8954 43 25L45.2 44.5C45.32 45.55 44.5 46.5 43.44 46.5H20.56C19.5 46.5 18.68 45.55 18.8 44.5L21 25Z" fill="#ffffff"/>
+  <!-- Bag handle -->
+  <path d="M26.5 23V20.5C26.5 17.4624 28.9624 15 32 15C35.0376 15 37.5 17.4624 37.5 20.5V23" stroke="#5eead4" stroke-width="3" stroke-linecap="round"/>
+  <!-- Subtle S-curve / accent dot inside bag -->
+  <circle cx="27.5" cy="29" r="1.8" fill="#3f2fa8"/>
+  <circle cx="36.5" cy="29" r="1.8" fill="#3f2fa8"/>
+  <path d="M27.5 29C27.5 32.5 36.5 32.5 36.5 29" stroke="#7c3aed" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

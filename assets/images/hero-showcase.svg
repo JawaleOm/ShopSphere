@@ -1,0 +1,55 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 440' width='560' height='440' fill='none'>
+  <defs>
+    <linearGradient id='card1' x1='0' y1='0' x2='1' y2='1'>
+      <stop offset='0%' stop-color='#ffffff' stop-opacity='0.96'/>
+      <stop offset='100%' stop-color='#f5f3ff' stop-opacity='0.96'/>
+    </linearGradient>
+    <linearGradient id='pill' x1='0' y1='0' x2='1' y2='0'>
+      <stop offset='0%' stop-color='#5eead4'/>
+      <stop offset='100%' stop-color='#60a5fa'/>
+    </linearGradient>
+    <filter id='sh' x='-15%' y='-15%' width='130%' height='130%'>
+      <feDropShadow dx='0' dy='14' stdDeviation='18' flood-color='#1e1b4b' flood-opacity='0.28'/>
+    </filter>
+  </defs>
+  <!-- Decorative circles -->
+  <circle cx='390' cy='210' r='165' fill='#ffffff' fill-opacity='0.08'/>
+  <circle cx='160' cy='310' r='95' fill='#5eead4' fill-opacity='0.14'/>
+  <circle cx='440' cy='95' r='55' fill='#60a5fa' fill-opacity='0.2'/>
+
+  <!-- Main Featured Product Card -->
+  <g filter='url(#sh)'>
+    <rect x='110' y='48' width='290' height='310' rx='24' fill='url(#card1)'/>
+    <rect x='132' y='70' width='246' height='164' rx='16' fill='#ede9fe'/>
+    <!-- Headphones illustration -->
+    <path d='M205 162V144C205 116.4 227.4 94 255 94C282.6 94 305 116.4 305 144V162' stroke='#3f2fa8' stroke-width='10' stroke-linecap='round'/>
+    <rect x='190' y='148' width='26' height='52' rx='13' fill='#3f2fa8'/>
+    <rect x='294' y='148' width='26' height='52' rx='13' fill='#3f2fa8'/>
+    <rect x='196' y='158' width='8' height='32' rx='4' fill='#5eead4'/>
+    <rect x='306' y='158' width='8' height='32' rx='4' fill='#5eead4'/>
+    <!-- Card details -->
+    <rect x='132' y='250' width='86' height='22' rx='11' fill='url(#pill)'/>
+    <text x='175' y='265' text-anchor='middle' font-family='Inter, sans-serif' font-size='11' font-weight='700' fill='#1f2430'>BEST SELLER</text>
+    <text x='132' y='296' font-family='Inter, sans-serif' font-size='18' font-weight='700' fill='#1f2430'>Studio ANC Headphones</text>
+    <text x='132' y='326' font-family='Inter, sans-serif' font-size='20' font-weight='800' fill='#3f2fa8'>&#8377;4,999</text>
+    <text x='220' y='326' font-family='Inter, sans-serif' font-size='14' font-weight='500' fill='#6b7280' text-decoration='line-through'>&#8377;7,999</text>
+    <rect x='305' y='306' width='72' height='30' rx='10' fill='#3f2fa8'/>
+    <text x='341' y='325' text-anchor='middle' font-family='Inter, sans-serif' font-size='12' font-weight='700' fill='#ffffff'>-38%</text>
+  </g>
+
+  <!-- Floating Delivery Card -->
+  <g filter='url(#sh)'>
+    <rect x='330' y='265' width='196' height='86' rx='18' fill='#ffffff'/>
+    <circle cx='366' cy='308' r='20' fill='#dcfce7'/>
+    <path d='M358 308L364 314L375 302' stroke='#16a34a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/>
+    <text x='398' y='301' font-family='Inter, sans-serif' font-size='13' font-weight='700' fill='#1f2430'>Free Express Delivery</text>
+    <text x='398' y='321' font-family='Inter, sans-serif' font-size='12' font-weight='500' fill='#6b7280'>Orders above &#8377;999</text>
+  </g>
+
+  <!-- Floating Rating Pill -->
+  <g filter='url(#sh)'>
+    <rect x='46' y='110' width='146' height='58' rx='16' fill='#ffffff'/>
+    <text x='64' y='136' font-family='Inter, sans-serif' font-size='14' font-weight='700' fill='#f59e0b'>&#9733;&#9733;&#9733;&#9733;&#9733;</text>
+    <text x='64' y='155' font-family='Inter, sans-serif' font-size='12' font-weight='600' fill='#1f2430'>4.9/5 Verified Rating</text>
+  </g>
+</svg>
